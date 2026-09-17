@@ -5,68 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latchkey — Privacy Policy</title>
 <style>
-:root{--bg:#fbfbfd;--doc:#fff;--ink:#14161a;--dim:#5d6470;--rule:#e4e6eb;
-      --key:#6d3bd4;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0d10;--doc:#131519;--ink:#e8eaee;--dim:#98a0ac;--rule:#242830;--key:#a583f5}}
+:root{--bg:#0e1116;--panel:#151a22;--ink:#e6ebf2;--dim:#8792a4;--line:#222933;--key:#4ade80;--acc:#60a5fa}
+@media(prefers-color-scheme:light){:root{--bg:#fbfcfd;--panel:#f2f5f8;--ink:#0e1116;--dim:#5b6675;--line:#e1e7ee;--key:#16a34a;--acc:#2563eb}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.doc{max-width:46rem;margin:0 auto;padding:0 22px 90px}
-header{padding:58px 0 24px;border-bottom:1px solid var(--rule)}
-.eyebrow{font-family:var(--mono);font-size:12px;color:var(--key);letter-spacing:.04em;margin-bottom:12px}
-h1{font-size:30px;letter-spacing:-.022em;font-weight:640}
-.sub{color:var(--dim);font-size:13.5px;margin-top:8px;font-family:var(--mono)}
-h2{font-size:18px;font-weight:640;letter-spacing:-.012em;margin:36px 0 10px;padding-top:22px;border-top:1px solid var(--rule)}
-p{margin-bottom:12px;color:var(--dim)}
+.wrap{max-width:46rem;margin:0 auto;padding:56px 26px 80px}
+.brand{font:700 17px/1 ui-monospace,Menlo,monospace}.brand span{color:var(--key)}
+h1{margin-top:22px;font-size:clamp(26px,4.4vw,36px);letter-spacing:-.03em;font-weight:700}
+.when{margin-top:9px;color:var(--dim);font:13px ui-monospace,Menlo,monospace}
+h2{margin:42px 0 12px;font-size:17.5px;font-weight:650;letter-spacing:-.02em}
+p{color:var(--dim);margin-bottom:13px}
+ul{margin:0 0 13px 22px;color:var(--dim)}li{margin-bottom:7px}
 b{color:var(--ink)}
-.callout{background:var(--doc);border:1px solid var(--rule);border-left:3px solid var(--key);
-  border-radius:0 8px 8px 0;padding:16px 18px;margin:12px 0}
-.callout p:last-child{margin-bottom:0}
-a{color:var(--key)}
-footer{border-top:1px solid var(--rule);margin-top:44px;padding-top:22px;color:var(--dim);font-size:13px}
+a{color:var(--acc)}
+.flow{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:6px 0 18px}
+.flow div{padding:14px 18px;border-bottom:1px solid var(--line);font:13.5px/1.6 ui-monospace,Menlo,monospace;color:var(--dim)}
+.flow div:last-child{border-bottom:0}
+.flow b{color:var(--key)}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:26px;color:var(--dim);font-size:13.5px}
 </style>
 </head>
-<body>
-<div class="doc">
-<header>
-  <div class="eyebrow">latchkey / privacy</div>
-  <h1>Privacy Policy</h1>
-  <p class="sub">Last updated 10 September 2026</p>
-</header>
+<body><div class="wrap">
+<div class="brand">latch<span>key</span></div>
+<h1>Privacy Policy</h1>
+<p class="when">Last updated 17 September 2026 · Data controller: Hugo Moriceau, France</p>
 
-<p style="margin-top:20px">Latchkey is a bring-your-own-key AI chat client. We host nothing, and we do not collect, store or transmit your data to servers of our own &mdash; because we operate none.</p>
+<h2>The short version</h2>
+<p>Latchkey has no servers. There is no account to create, nothing is uploaded to me, and <b>I receive no personal data from this app whatsoever</b> — not your prompts, not your replies, not your keys, not even the fact that you opened it.</p>
 
-<h2>What stays on your device</h2>
-<div class="callout">
-  <p><b>API keys</b> are stored only in your device Keychain. They leave the device solely to authenticate directly with the provider you chose.</p>
-  <p><b>Conversations</b> are stored locally. With Premium they may sync through your own private iCloud (Apple CloudKit), which we cannot read.</p>
+<h2>Where everything goes</h2>
+<div class="flow">
+  <div>API keys &rarr; <b>this device's Keychain</b>, encrypted by iOS</div>
+  <div>Chat history &rarr; <b>this device's storage</b></div>
+  <div>On-device model prompts &rarr; <b>never leave the device</b></div>
+  <div>Provider model prompts &rarr; <b>that provider's API</b>, directly, over TLS</div>
+  <div>Anything at all &rarr; a Latchkey server: <b>does not exist</b></div>
 </div>
 
 <h2>Apple Intelligence</h2>
-<p>When you use the built-in on-device model, the prompt and the reply never leave your iPhone at all. No key, no account and no network request is involved.</p>
+<p>When you use the built-in on-device model, the request is handled by Apple's system framework on your own hardware. It works in airplane mode, which is the simplest proof that nothing is transmitted. No copy of the conversation is made outside the app.</p>
 
-<h2>Third-party AI providers</h2>
-<p>When you send a message to a provider, it goes directly from your device to that provider (OpenAI, Anthropic, Google, DeepSeek, Groq or OpenRouter) using your own API key. Before your first message to a provider, Latchkey asks for your explicit consent and names it. Your use of each provider is governed by that provider's own privacy policy and terms. Latchkey is not affiliated with, endorsed by or sponsored by any provider.</p>
+<h2>When you use your own provider key</h2>
+<p>If you add a key for OpenAI, Anthropic, Google, DeepSeek, Groq, OpenRouter or any OpenAI-compatible endpoint, the app connects <b>directly</b> to that provider from your device. The content of your conversation is therefore disclosed to the provider you chose, exactly as it would be if you used their own app, and <b>their privacy policy and data-retention terms govern it</b> — including whether they retain prompts and whether they use them for training. Please read the policy of any provider before you add its key. I am not a party to that relationship: Latchkey is an independent client and is not affiliated with, endorsed by or sponsored by any of these companies.</p>
 
-<h2>Data we collect</h2>
-<p><b>None.</b> Latchkey has no analytics, no third-party tracking SDKs and no account system.</p>
+<h2>Documents you attach</h2>
+<p>A PDF or text file you attach is read on the device. If you are chatting with the on-device model it never leaves. If you are chatting with a provider model, the text extracted from it is sent to that provider as part of your message, because that is the only way the model can read it. The file itself is not copied anywhere else, and is not retained by the app after the chat is deleted.</p>
 
 <h2>Purchases</h2>
-<p>Subscriptions and purchases are handled by Apple. We receive no payment information.</p>
+<p>Latchkey Premium is sold and processed entirely by <b>Apple</b>. I never see your name, payment method or Apple Account. The app asks StoreKit whether an entitlement is active on this device and receives yes or no. Your usage of your providers is billed by them, directly, and I have no visibility of it.</p>
+
+<h2>Analytics and advertising</h2>
+<p>There are none. No advertising SDK, no crash reporter, no attribution SDK, no telemetry, no third-party analytics library. Latchkey does not ask for the App Tracking Transparency permission because it has nothing to track.</p>
+
+<h2>Security</h2>
+<p>Keys are stored in the iOS Keychain rather than in app preferences, so they are protected by the device's hardware-backed encryption and are not readable by other apps. All network connections use TLS. Because I hold nothing, a breach of me cannot expose your keys or conversations; a compromise of your device or of your provider account still can, so treat a key like a password and revoke it in the provider's console if you suspect it has leaked.</p>
 
 <h2>Children</h2>
-<p>Latchkey is rated 4+ and does not knowingly collect data from anyone.</p>
+<p>Latchkey is not directed at children under 13 and collects no personal data from anyone of any age.</p>
 
 <h2>Your rights</h2>
-<p>We hold nothing about you, so there is nothing for us to export or delete. Deleting the app removes local data; turning off iCloud sync removes the iCloud copy.</p>
+<p>The GDPR gives you rights of access, rectification, erasure, restriction, portability and objection over data a controller holds about you. I hold none from this app. Deleting the app erases your history and removes your keys from the Keychain. For data held by an AI provider you have used, exercise those rights with that provider directly — they are the controller of what you sent them. Questions to <a href="mailto:hugomoriceau@icloud.com">hugomoriceau@icloud.com</a>.</p>
 
-<h2>Contact</h2>
-<p><b>Oshi Lab</b> &mdash; contact@oshi-messenger.com. Never send us an API key: we do not need it, and a key sent by email should be considered compromised and rotated.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it, and the new text is published here before the change ships in an update.</p>
 
 <footer>
-  <a href="index.html">Home</a> &middot; <a href="support.html">Support</a> &middot;
-  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA</a><br><br>
-  &copy; 2026 Oshi Lab
+  <a href="index.html">Latchkey</a> &middot; <a href="support.html">Support</a> &middot;
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a><br><br>
+  © 2026 Hugo Moriceau &middot; hugomoriceau@icloud.com
 </footer>
-</div>
-</body>
-</html>
+</div></body></html>

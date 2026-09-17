@@ -3,78 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Latchkey — every AI model, one app, your own keys</title>
-<meta name="description" content="Chat the moment you open it with Apple Intelligence on-device, or bring your own key for OpenAI, Anthropic, Google, DeepSeek, Groq and OpenRouter. Keys stay in the Keychain.">
+<title>Latchkey — chat with any AI model, on your own keys</title>
+<meta name="description" content="Apple Intelligence on-device out of the box, plus your own API keys for OpenAI, Anthropic, Google, DeepSeek, Groq and OpenRouter. Keys stay in the Keychain.">
 <style>
-:root{--bg:#fbfbfd;--doc:#fff;--ink:#14161a;--dim:#5d6470;--rule:#e4e6eb;
-      --key:#6d3bd4;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0d10;--doc:#131519;--ink:#e8eaee;--dim:#98a0ac;--rule:#242830;--key:#a583f5}}
+:root{--bg:#0e1116;--panel:#151a22;--ink:#e6ebf2;--dim:#8792a4;--line:#222933;--key:#4ade80;--no:#f87171;--acc:#60a5fa}
+@media(prefers-color-scheme:light){:root{--bg:#fbfcfd;--panel:#f2f5f8;--ink:#0e1116;--dim:#5b6675;--line:#e1e7ee;--key:#16a34a;--no:#dc2626;--acc:#2563eb}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.doc{max-width:46rem;margin:0 auto;padding:0 22px 90px}
-header{padding:70px 0 30px}
-.eyebrow{font-family:var(--mono);font-size:12px;color:var(--key);letter-spacing:.04em;margin-bottom:14px}
-h1{font-size:clamp(29px,5.6vw,42px);letter-spacing:-.024em;font-weight:640;line-height:1.16;max-width:18ch}
-.stand{color:var(--dim);margin-top:14px;font-size:18px;max-width:46ch}
-h2{font-size:19px;font-weight:640;letter-spacing:-.012em;margin:38px 0 12px;padding-top:24px;border-top:1px solid var(--rule)}
-p{margin-bottom:12px;color:var(--dim)}
-p.ink{color:var(--ink)}
-.flow{display:grid;gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--doc);margin:8px 0 4px}
-.flow div{padding:15px 18px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.2rem 1fr;gap:14px;align-items:start}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.shell{display:grid;grid-template-columns:15rem 1fr;max-width:74rem;margin:0 auto;gap:0}
+nav{position:sticky;top:0;align-self:start;height:100vh;padding:44px 24px;border-right:1px solid var(--line);overflow:auto}
+.brand{font:700 17px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.02em}
+.brand span{color:var(--key)}
+.tagline{margin-top:8px;color:var(--dim);font-size:13px}
+nav ul{list-style:none;margin-top:30px}
+nav a{display:block;padding:7px 0;color:var(--dim);text-decoration:none;font-size:14px;border-left:2px solid transparent;padding-left:12px;margin-left:-12px}
+nav a:hover{color:var(--ink);border-left-color:var(--key)}
+nav .dl{display:block;margin-top:26px;padding:11px 14px;border-radius:9px;background:var(--key);color:#06210f;
+ text-align:center;font-weight:700;font-size:14px;text-decoration:none}
+@media(prefers-color-scheme:light){nav .dl{color:#fff}}
+main{padding:44px 40px 90px;min-width:0}
+@media(max-width:820px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px 24px}nav ul{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{border-left:0;padding-left:0;margin-left:0}main{padding:32px 24px 70px}}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.1;letter-spacing:-.032em;font-weight:700;max-width:22ch}
+.lede{margin-top:16px;color:var(--dim);font-size:17.5px;max-width:60ch}
+section{padding-top:56px;scroll-margin-top:20px}
+h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--key);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-bottom:10px}
+p{color:var(--dim);margin-bottom:13px;max-width:62ch}
+p b,li b,td b{color:var(--ink);font-weight:650}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:2px 6px;border-radius:5px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14.5px}
+th{text-align:left;padding:9px 12px 9px 0;color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.flow{display:grid;gap:0;margin:6px 0 18px;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.flow div{padding:15px 18px;border-bottom:1px solid var(--line);font:13.5px/1.6 ui-monospace,Menlo,monospace;color:var(--dim)}
 .flow div:last-child{border-bottom:0}
-.flow .n{font-family:var(--mono);font-size:12.5px;color:var(--key);padding-top:2px}
-.flow b{display:block;color:var(--ink);font-weight:620;font-size:15.5px}
-.flow span{color:var(--dim);font-size:14.5px}
-ul.feat{list-style:none;margin:4px 0 0}
-ul.feat li{padding:11px 0;border-bottom:1px solid var(--rule);color:var(--dim);font-size:15px}
-ul.feat li:last-child{border-bottom:0}
-ul.feat b{color:var(--ink);font-weight:620}
-.callout{background:var(--doc);border:1px solid var(--rule);border-left:3px solid var(--key);
-  border-radius:0 8px 8px 0;padding:16px 18px;margin:14px 0}
-.callout p:last-child{margin-bottom:0}
-a{color:var(--key)}
-footer{border-top:1px solid var(--rule);margin-top:46px;padding-top:22px;color:var(--dim);font-size:13px}
+.flow b{color:var(--key);font-weight:700}
+.flow .x b{color:var(--no)}
+ul.plain{list-style:none}
+ul.plain li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+ul.plain li:last-child{border-bottom:0}
+.warn{border:1px solid var(--line);border-left:3px solid var(--no);border-radius:9px;padding:18px 20px;margin:8px 0 16px}
+.warn b{color:var(--ink)}
+a{color:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:26px;color:var(--dim);font-size:13.5px}
 </style>
 </head>
-<body>
-<div class="doc">
+<body><div class="shell">
 
-<header>
-  <div class="eyebrow">latchkey</div>
-  <h1>Every model, one app, your own keys</h1>
-  <p class="stand">Start chatting the second you open it &mdash; Apple Intelligence runs on the device, with no key and no account. Bring your own key when you want a specific frontier model.</p>
-</header>
+<nav>
+  <div class="brand">latch<span>key</span></div>
+  <div class="tagline">One app, every model, your keys.</div>
+  <ul>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#providers">Providers</a></li>
+    <li><a href="#keys">Where keys live</a></li>
+    <li><a href="#premium">Premium</a></li>
+    <li><a href="#limits">Limits</a></li>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+  </ul>
+  <a class="dl" href="https://apps.apple.com/app/id6789548660">Get Latchkey</a>
+</nav>
 
-<h2>Two ways to use it</h2>
-<div class="flow">
-  <div><span class="n">01</span><div><b>On-device, nothing to set up</b><span>Apple Intelligence answers straight from the iPhone. No key, no account, no network. This is the default on a device that supports it.</span></div></div>
-  <div><span class="n">02</span><div><b>Your key, your provider</b><span>Paste a key from OpenAI, Anthropic, Google, DeepSeek, Groq or OpenRouter and Latchkey lists exactly the models that key is entitled to.</span></div></div>
-</div>
+<main>
+<h1>Chat the moment you open it. Bring your own key when you want more.</h1>
+<p class="lede">Latchkey runs Apple Intelligence on the device, so there is something to talk to before you have configured anything. Add your own provider key and the same window talks to Claude, GPT, Gemini, DeepSeek, Groq or anything OpenAI-compatible — at the provider's price, with no subscription in between.</p>
 
-<h2>Why your own key</h2>
-<p>Subscription AI apps resell you someone else's account at a markup and cap what you can do. A key you hold is billed by the provider at their price, works at their rate limits rather than an app's, and is revocable by you at any moment.</p>
-<div class="callout">
-  <p class="ink"><b>Latchkey has no server.</b> Your keys sit in the iOS Keychain and your requests go straight from your iPhone to the provider you chose. We never see a prompt, a reply, or a key &mdash; not by policy, but because there is nowhere for them to go.</p>
-</div>
+<section id="start">
+  <h2>Getting started</h2>
+  <h3>You do not need a key to start</h3>
+  <p>On a device that supports Apple Intelligence, open the app and type. The model runs on your hardware: replies are instant, they work in airplane mode, and the conversation does not leave the device. That path is free forever and always will be.</p>
+  <h3>Adding a provider takes about a minute</h3>
+  <div class="flow">
+    <div>1 &rarr; Create an API key in your provider's own console.</div>
+    <div>2 &rarr; Settings &rsaquo; Providers &rsaquo; <b>Add key</b>, paste it.</div>
+    <div>3 &rarr; Pick the model from the switcher at the top of any chat.</div>
+    <div>4 &rarr; Your message goes <b>straight to that provider</b>. Latchkey hosts nothing.</div>
+  </div>
+  <p>You can switch model mid-conversation. The thread keeps its history and the next reply simply comes from somewhere else.</p>
+</section>
 
-<h2>What Premium adds</h2>
-<ul class="feat">
-  <li><b>Documents and PDFs</b> &mdash; ask questions against a file you supply.</li>
-  <li><b>Web search</b> &mdash; let a model consult the live web before answering.</li>
-  <li><b>iCloud sync</b> &mdash; your conversations on your other devices, through your own iCloud.</li>
-  <li><b>Prompt library</b> &mdash; the prompts you reuse, one tap away.</li>
-  <li><b>Export</b> &mdash; take any conversation out as a file.</li>
-</ul>
-<p style="margin-top:14px">Premium never includes model usage. That is billed by your provider, or costs nothing at all on-device.</p>
+<section id="providers">
+  <h2>Providers</h2>
+  <p>Latchkey is an independent client. It is not affiliated with, endorsed by or sponsored by any of these companies, and each of their names belongs to them.</p>
+  <table>
+    <tr><th>Provider</th><th>What you need</th></tr>
+    <tr><td>Apple Intelligence</td><td>Nothing. On-device, free, no key, works offline on supported hardware.</td></tr>
+    <tr><td>OpenAI</td><td>An API key from your own OpenAI account, billed by OpenAI.</td></tr>
+    <tr><td>Anthropic</td><td>An API key from your own Anthropic account, billed by Anthropic.</td></tr>
+    <tr><td>Google</td><td>A Gemini API key from your own Google account.</td></tr>
+    <tr><td>DeepSeek</td><td>An API key from your own DeepSeek account.</td></tr>
+    <tr><td>Groq</td><td>An API key from your own Groq account.</td></tr>
+    <tr><td>OpenRouter</td><td>One key, many models, billed by OpenRouter.</td></tr>
+    <tr><td>Anything else</td><td>Any endpoint that speaks the OpenAI chat format — including a model you run yourself on your own machine.</td></tr>
+  </table>
+</section>
 
-<h2>Reference</h2>
-<p>The full provider matrix, error codes and troubleshooting live on the <a href="support.html">support page</a>.</p>
+<section id="keys">
+  <h2>Where keys live</h2>
+  <h3>In the device Keychain, and nowhere else</h3>
+  <div class="flow">
+    <div>Your key &rarr; <b>iOS Keychain</b> on this device</div>
+    <div>Your message &rarr; <b>the provider's API</b>, directly, over TLS</div>
+    <div class="x">Anything &rarr; <b>a Latchkey server</b> &mdash; there is no such server</div>
+  </div>
+  <p>There is no account to create, so there is no account of yours for anyone to breach. I cannot read your keys, your prompts or your replies, because none of it is ever addressed to me. Deleting the app removes the keys from the Keychain with it.</p>
+</section>
+
+<section id="premium">
+  <h2>Premium</h2>
+  <p>Chatting is free forever &mdash; on-device and with your own keys alike. Premium is a separate, optional layer of conveniences:</p>
+  <ul class="plain">
+    <li><b>Document chat</b> &mdash; attach a PDF or a text file and ask questions about it.</li>
+    <li><b>Prompt Library</b> &mdash; editable system-prompt presets (Concise, Friendly, Professional, Coder).</li>
+    <li><b>Export</b> &mdash; any chat out to Markdown or JSON.</li>
+  </ul>
+  <p>Sold monthly, annually with a seven-day trial, or once as a Lifetime purchase. Prices are shown in the app in your own currency.</p>
+  <div class="warn">
+    <b>What Premium is not:</b> it does not include model usage. You pay your providers directly for what you use, at their rates, with no margin added by me. That is the entire point of the app &mdash; if you want a flat monthly fee that covers inference, you want a different product.
+  </div>
+</section>
+
+<section id="limits">
+  <h2>Limits</h2>
+  <ul class="plain">
+    <li><b>Apple Intelligence needs recent hardware.</b> On older devices the on-device model is unavailable and you will need a provider key to chat at all.</li>
+    <li><b>No sync.</b> History is local to each device. There is no account, so it does not follow you to an iPad.</li>
+    <li><b>No image generation, no voice mode, no web browsing.</b> Latchkey is a text client.</li>
+    <li><b>Provider outages are provider outages.</b> When a model is down, the error you see is theirs; I cannot route around it.</li>
+    <li><b>A bad key fails at the provider.</b> Latchkey shows you the provider's own error text verbatim rather than inventing a friendlier one.</li>
+  </ul>
+</section>
 
 <footer>
   <a href="support.html">Support</a> &middot; <a href="privacy.html">Privacy</a> &middot;
-  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA</a><br><br>
-  &copy; 2026 Oshi Lab &middot; contact@oshi-messenger.com
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a><br><br>
+  © 2026 Hugo Moriceau &middot; hugomoriceau@icloud.com
 </footer>
-</div>
-</body>
-</html>
+</main>
+</div></body></html>
